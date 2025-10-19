@@ -1,4 +1,5 @@
 const express = require('express');
+// CSRF (Cross-Site Request Forgery) protection middleware
 const csrf = require('csurf');
 const cors = require('cors'); // Import cors
 const authRouter = require('./routes/Auth'); // Import auth routes
@@ -10,6 +11,7 @@ const connectDB = require('./config/database');
 
 // Create Express app
 const app = express();
+// Enable CSRF protection using cookie-based tokens to prevent forged requests
 app.use(csrf({ cookie: true }));
 
 // Connect to MongoDB
