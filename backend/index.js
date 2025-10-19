@@ -1,4 +1,5 @@
 const express = require('express');
+const csrf = require('csurf');
 const cors = require('cors'); // Import cors
 const authRouter = require('./routes/Auth'); // Import auth routes
 require('dotenv').config();
@@ -9,6 +10,7 @@ const connectDB = require('./config/database');
 
 // Create Express app
 const app = express();
+app.use(csrf({ cookie: true }));
 
 // Connect to MongoDB
 connectDB();
