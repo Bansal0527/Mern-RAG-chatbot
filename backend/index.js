@@ -1,33 +1,35 @@
-const express = require('express');
-const cors = require('cors'); // Import cors
-const authRouter = require('./routes/Auth'); // Import auth routes
-require('dotenv').config();
-const documentRouter = require('./routes/Document');
-const chatRouter = require('./routes/Chat');
-// Import database connection
-const connectDB = require('./config/database');
-
-// Create Express app
+import express from "express";
+import { config } from "dotenv";
+import morgan from "morgan";
+import appRouter from "./routes/index.js";
+import cookieParser from "cookie-parser";
+import cors from "cors";
+import csrf from "tiny-csrf";
+config();
 const app = express();
 
-// Connect to MongoDB
-connectDB();
-
-// CORS middleware to allow requests from the frontend
-app.use(cors());
-
+//middlewares
+app.use(cors({ origin: "http://localhost:5173", credentials: true }));
 app.use(express.json());
+app.use(cookieParser(process.env.COOKIE_SECRET));
 
-app.use('/api/v1/auth', authRouter);
-app.use('/api/v1/document', documentRouter); 
-app.use('/api/v1/chat', chatRouter);
+// CSRF protection middleware
+// NOTE: This should be placed after cookie-parser and before any route handlers.
+app.use(
+  csrf({
+    cookie: {
+      key: "_csrf",
+      sameSite: "strict",
+      secure: process.env.NODE_ENV === "production",
+      httpOnly: true,
+    },
+    ignoreMethods: ["GET", "HEAD", "OPTIONS"],
+  })
+);
 
+// remove it in production
+app.use(morgan("dev"));
 
+app.use("/api/v1", appRouter);
 
-
-
-// Start server
-const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
-});
+export default app;
