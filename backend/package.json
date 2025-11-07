@@ -19,6 +19,7 @@
     "cors": "^2.8.5",
     "dotenv": "^16.4.5",
     "express": "^5.1.0",
+    "express-session": "^1.18.2",
     "faiss-node": "^0.5.1",
     "jsonwebtoken": "^9.0.2",
     "mammoth": "^1.10.0",
@@ -26,6 +27,7 @@
     "multer": "^2.0.2",
     "nodemon": "^3.1.10",
     "pdf-parse": "^1.1.1",
+    "tiny-csrf": "^1.1.6",
     "unstructured-client": "^0.26.3"
   }
 }
